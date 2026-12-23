@@ -1,16 +1,8 @@
-import numpy as np
 import math
 
-def rmsprop_step(
-    w: list,
-    g: list,
-    s: list,
-    lr: float = 0.001,
-    beta: float = 0.9,
-    eps: float = 1e-8,
-) -> tuple[list, list]:
+def rmsprop_step(w, g, s, lr=0.001, beta=0.9, eps=1e-8):
     """
-    Returns (new_w, new_s) with the same shapes as the inputs.
+    Perform one RMSProp update step.
     """
     def update(w_item, g_item, s_item):
         if isinstance(w_item, list):
@@ -20,7 +12,8 @@ def rmsprop_step(
                 new_w.append(w_value)
                 new_s.append(s_value)
             return new_w, new_s
-        s_new = beta * s_item  + (1 - beta) * g_item ** 2
+        s_new = beta * s_item + (1 - beta) * g_item ** 2
         w_new = w_item - lr / math.sqrt(s_new + eps) * g_item
         return round(w_new, 6), round(s_new, 6)
+
     return update(w, g, s)
